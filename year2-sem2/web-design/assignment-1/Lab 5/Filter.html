@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Lab</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            color: #333;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin: 5px 0;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<h1>Search and Filter List</h1>
+<input type="text" id="searchBox" placeholder="Type to search items...">
+<ul id="ItemList">
+    <li>Apple</li>
+    <li>Banana</li>
+    <li>Cherry</li>
+    <li>Date</li>
+    <li>Elderberry</li>
+    <li>Fig</li>
+    <li>Grape</li>
+    <li>Honeydew</li>
+</ul>
+<script>
+    // Add a keyup event listener to the search box
+    document.getElementById('searchBox').addEventListener('keyup', function() {
+        // Get the search query, converted to lowercase for case-insensitivity
+        const query = this.value.toLowerCase();
+
+        // Get all list items
+        const items = document.querySelectorAll('#ItemList li');
+
+        // Loop through items and check if they include the query
+        items.forEach(item => {
+            // Convert item text to lowercase and check if it includes the query
+            if (item.textContent.toLowerCase().includes(query)) {
+                item.classList.remove('hidden'); // Show matching items
+            } else {
+                item.classList.add('hidden'); // Hide non-matching items
+            }
+        });
+    });
+</script>
+</body>
+</html>

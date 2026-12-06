@@ -1,0 +1,28 @@
+.animated-button {
+    padding: 10px 20px;
+    background-color:#4CAF50;
+    color: white;
+    border:none;
+    cursor:pointer;
+
+    transition: background-color 0.5s,transform 0.3s;
+}
+/*Change background color and scale the button on hover*/
+.animated-button:hover {
+    background-color: #45a049;
+    transform:scale(1.1);/*Slightly enlarge the button*/
+}
+.logo{
+    width: 500px;
+
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+}       

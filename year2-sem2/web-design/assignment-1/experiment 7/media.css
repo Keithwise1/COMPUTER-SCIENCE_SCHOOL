@@ -1,0 +1,25 @@
+/* Body styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0; /* corrected typo from 'backgroud-color' */
+    text-align: center; /* corrected typo from 'centre' */
+    margin: 0;
+    padding: 20px;
+}
+
+/* Headings styling */
+h1, h2 {
+    color: #333;
+}
+
+/* Styling for audio and video elements */
+audio, video {
+    margin: 20px 0;
+    border: 2px solid #333;
+    border-radius: 10px;
+}
+
+/* Video specific styling */
+video {
+    max-width: 100%;
+}

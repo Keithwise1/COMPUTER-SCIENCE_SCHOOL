@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturer Dashboard</title>
+    <link rel="stylesheet" href="/static/css/home.css">
+</head>
+<body class="lecturer">
+    <header>
+        <h1>Lecturer Dashboard</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('lecturer_dashboard') }}">View Attendance</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+    
+    <main>
+        <section>
+            <h2>Attendance Records</h2>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Session ID</th>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if attendance %}
+                        {% for record in attendance %}
+                        <tr>
+                            <td>{{ record.session_id }}</td> 
+                            <td>{{ record.student_id }}</td> 
+                            <td>{{ record.name }}</td> 
+                            <td>{{ record.timestamp }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4">No attendance records found.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Generate QR Code for Attendance Session</h2>
+            <form action="{{ url_for('generate_qr_lecturer') }}" method="POST">
+                <button type="submit">Generate QR Code</button>
+            </form>
+
+            {% if qr_image %}
+                <h3>QR Code for This Session</h3>
+                <img src="{{ url_for('static', filename=qr_image) }}" alt="QR Code">
+                <br>
+                <a href="{{ url_for('static', filename=qr_image) }}" download="session_qr.png">
+                    <button>Download QR Code</button>
+                </a>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

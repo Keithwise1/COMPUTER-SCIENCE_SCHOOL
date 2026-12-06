@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love 🌸</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #fff5fb, #ffe0f0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Curlz MT', cursive;
+      overflow: hidden;
+    }
+
+    .flower {
+      width: 200px;
+      height: 200px;
+      position: relative;
+      animation: bloom 1.5s ease-out forwards;
+      transform: scale(0);
+    }
+
+    .petal {
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle at 30% 30%, #ffb6c1, #ff69b4);
+      border-radius: 50%;
+      position: absolute;
+      opacity: 0;
+      animation: pop 1s ease forwards;
+    }
+
+    .petal:nth-child(1) { top: 0; left: 60px; animation-delay: 0.2s; }
+    .petal:nth-child(2) { top: 60px; right: 0; animation-delay: 0.4s; }
+    .petal:nth-child(3) { bottom: 0; left: 60px; animation-delay: 0.6s; }
+    .petal:nth-child(4) { top: 60px; left: 0; animation-delay: 0.8s; }
+    .petal:nth-child(5) { top: 30px; left: 30px; animation-delay: 1s; }
+
+    .center {
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle, gold, orange);
+      border-radius: 50%;
+      position: absolute;
+      top: 80px;
+      left: 80px;
+      z-index: 10;
+      box-shadow: 0 0 10px 3px gold;
+    }
+
+    .mini-flower {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      animation: sparkle 4s infinite ease-in-out;
+    }
+
+    .mini-flower::before, .mini-flower::after {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: radial-gradient(circle, #ff69b4, #ffc2d1);
+      border-radius: 50%;
+    }
+
+    .mini-flower::before {
+      top: 0;
+      left: 7px;
+    }
+
+    .mini-flower::after {
+      bottom: 0;
+      left: 7px;
+    }
+
+    .mini-flower:nth-child(7) { top: -70px; left: 90px; }
+    .mini-flower:nth-child(8) { top: 90px; left: -70px; }
+    .mini-flower:nth-child(9) { bottom: -70px; left: 90px; }
+    .mini-flower:nth-child(10) { top: 90px; right: -70px; }
+
+    .side-animations {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: floatUp 6s infinite;
+      opacity: 0.8;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+
+    .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 25%; animation-delay: 2s; }
+    .heart:nth-child(3) { left: 75%; animation-delay: 1s; }
+    .heart:nth-child(4) { left: 90%; animation-delay: 3s; }
+
+    .message {
+      margin-top: 40px;
+      padding: 10px 20px;
+      text-align: center;
+      font-size: 1.8em;
+      color: #c2185b;
+      text-shadow: 1px 1px 2px #ff80ab;
+      z-index: 2;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes bloom {
+      to { transform: scale(1); }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes floatUp {
+      0% { bottom: 0; opacity: 0; transform: scale(0.5) rotate(-45deg); }
+      50% { opacity: 1; }
+      100% { bottom: 100%; opacity: 0; transform: scale(1.2) rotate(-45deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="side-animations">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+
+  <div class="flower">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="center"></div>
+    <div class="mini-flower"></div>
+    <div class="mini-flower"></div>
+    <div class="mini-flower"></div>
+    <div class="mini-flower"></div>
+  </div>
+
+  <div class="message">
+    Your enchanting beauty makes me hopelessly romantic 🌸<br>
+    Like petals in spring, my love for you endlessly blossoms.<br>
+    Forever spellbound,Your Love 💖
+  </div>
+
+ 
+</body>
+</html>

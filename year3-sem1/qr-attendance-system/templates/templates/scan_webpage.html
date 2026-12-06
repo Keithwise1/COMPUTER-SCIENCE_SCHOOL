@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan QR Code</title>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr/dist/jsQR.js"></script> 
+</head>
+<body>
+    <h1>Scan QR Code</h1>
+    <video id="video" width="640" height="480" autoplay></video>
+    <canvas id="canvas" style="display: none;"></canvas>
+
+    <script>
+        async function startScan() {
+            const video = document.getElementById("video");
+            const canvas = document.getElementById("canvas");
+            const context = canvas.getContext("2d");
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+                video.srcObject = stream;
+            } catch (error) {
+                alert("Camera access denied or unavailable.");
+                return;
+            }
+
+            setInterval(() => {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+                const qrCode = jsQR(imageData.data, imageData.width, imageData.height);
+
+                if (qrCode) {
+                    console.log("✅ QR Code Scanned:", qrCode.data);
+                    sendAttendanceData(qrCode.data);
+                }
+            }, 1000); // Scan every second
+        }
+
+        function sendAttendanceData(scannedQRCode) {
+            fetch('/mark_attendance', {
+                method: 'POST',
+                credentials: 'include',  
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ session_code: scannedQRCode })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert("✅ Attendance marked successfully!");
+                    window.location.href = '/student_dashboard';
+                } else {
+                    alert("🚫 Error: " + data.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+
+        window.onload = startScan;
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Secrets
+google-services.json
+.env
+.env.*
+local.properties
+*.keystore
+*.jks
+
+# Build output and IDE files
+build/
+.gradle/
+.idea/
+out/
+target/
+*.class
+*.apk
+__pycache__/
+venv/
+.venv/
+node_modules/
+
+# Large media
+*.mp3
+*.mp4
